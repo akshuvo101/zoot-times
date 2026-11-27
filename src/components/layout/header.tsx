@@ -6,15 +6,17 @@ import { useState } from "react";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import ProductSearch from "@/components/layout/product-search";
 import { useCart } from "@/context/cart-context";
+import type { Category, Product } from "@/lib/products";
 
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Owner login", href: "/admin/login" },
 ];
 
-export default function Header() {
+export default function Header({ categories, products }: { categories: Category[]; products: Product[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { itemCount } = useCart();
 
@@ -60,7 +62,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3 text-[#d8b66a] sm:gap-4">
-            <ProductSearch />
+            <ProductSearch categories={categories} products={products} />
 
             <Link
               href="/cart"

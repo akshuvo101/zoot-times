@@ -4,7 +4,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { products } from "@/lib/products";
 import { formatPrice } from "@/lib/utils";
 import { useCart } from "@/context/cart-context";
 
@@ -17,12 +16,7 @@ export default function CartPage() {
     removeItem,
   } = useCart();
 
-  const items = lines
-    .map((line) => ({
-      ...line,
-      product: products.find((p) => p.id === line.productId),
-    }))
-    .filter((line) => line.product);
+  const items = lines;
 
   return (
     <main className="container-main min-h-screen py-16">
@@ -51,17 +45,18 @@ export default function CartPage() {
           <div className="space-y-5">
             {items.map(({ product, quantity }) => (
               <div
-                key={product!.id}
+                key={product.id}
                 className="flex gap-5 border-b border-white/10 pb-5"
               >
                 <Link
-                  href={`/product/${product!.slug}`}
+                  href={`/product/${product.slug}`}
                   className="relative h-28 w-24 shrink-0 overflow-hidden bg-[#25231f]"
                 >
                   <Image
-                    src={product!.image}
-                    alt={product!.name}
+                    src={product.image}
+                    alt={product.name}
                     fill
+                    unoptimized
                     sizes="96px"
                     className="object-cover transition duration-300 hover:scale-105"
                   />
@@ -69,24 +64,24 @@ export default function CartPage() {
 
                 <div className="min-w-0 flex-1">
                   <p className="text-[9px] tracking-widest text-[#a99b7d]">
-                    {product!.categoryLabel.toUpperCase()}
+                    {product.categoryLabel.toUpperCase()}
                   </p>
 
-                  <Link href={`/product/${product!.slug}`}>
+                  <Link href={`/product/${product.slug}`}>
                     <h2 className="mt-2 font-serif text-lg transition hover:text-[#d8b66a]">
-                      {product!.name}
+                      {product.name}
                     </h2>
                   </Link>
 
                   <p className="mt-2 text-sm gold-text">
-                    {formatPrice(product!.price)}
+                    {formatPrice(product.price)}
                   </p>
 
                   <div className="mt-3 flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() =>
-                        updateQuantity(product!.id, quantity - 1)
+                        updateQuantity(product.id, quantity - 1)
                       }
                       disabled={quantity <= 1}
                       aria-label="Decrease quantity"
@@ -102,9 +97,9 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        updateQuantity(product!.id, quantity + 1)
+                        updateQuantity(product.id, quantity + 1)
                       }
-                      disabled={quantity >= product!.stock}
+                      disabled={quantity >= product.stock}
                       aria-label="Increase quantity"
                       className="text-[#c5beb1] transition hover:text-[#d8b66a] disabled:opacity-30"
                     >
@@ -113,16 +108,16 @@ export default function CartPage() {
 
                     <button
                       type="button"
-                      onClick={() => removeItem(product!.id)}
+                      onClick={() => removeItem(product.id)}
                       className="ml-3 text-[#a49d90] transition hover:text-red-500"
-                      aria-label={`Remove ${product!.name}`}
+                      aria-label={`Remove ${product.name}`}
                     >
                       <Trash2 size={15} />
                     </button>
                   </div>
 
                   <p className="mt-2 text-xs text-[#81796d]">
-                    Item total: {formatPrice(product!.price * quantity)}
+                    Item total: {formatPrice(product.price * quantity)}
                   </p>
                 </div>
               </div>

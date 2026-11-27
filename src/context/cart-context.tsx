@@ -9,10 +9,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { products } from "@/lib/products";
+import { products, type Product } from "@/lib/products";
+import { normalizeStoredCart } from "@/lib/cart-normalization";
 
 export type CartLine = {
-  productId: string;
+  product: Product;
   quantity: number;
 };
 
@@ -22,7 +23,7 @@ type CartContextType = {
   subtotal: number;
   isReady: boolean;
   toast: string;
-  addItem: (productId: string, quantity?: number) => boolean;
+  addItem: (product: Product, quantity?: number) => boolean;
   updateQuantity: (productId: string, quantity: number) => void;
   removeItem: (productId: string) => void;
   clearCart: () => void;
@@ -32,35 +33,33 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const STORAGE_KEY = "zoot-cart";
 
-export function CartProvider({ children }: { children: ReactNode }) {
+export function CartProvider({
+  children,
+  catalogue = products,
+}: {
+  children: ReactNode;
+  catalogue?: Product[];
+}) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [isReady, setIsReady] = useState(false);
   const [toast, setToast] = useState("");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed: unknown = JSON.parse(saved);
 
-        if (Array.isArray(parsed)) {
-          const validLines = parsed.filter(
-            (line): line is CartLine =>
-              typeof line?.productId === "string" &&
-              Number.isInteger(line?.quantity) &&
-              line.quantity > 0 &&
-              products.some((product) => product.id === line.productId)
-          );
-
-          setLines(validLines);
+          setLines(normalizeStoredCart(parsed, catalogue));
         }
+      } catch {
+        setLines([]);
       }
-    } catch {
-      setLines([]);
-    }
-
-    setIsReady(true);
-  }, []);
+      setIsReady(true);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [catalogue]);
 
   useEffect(() => {
     if (isReady) {
@@ -74,9 +73,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addItem = useCallback(
-    (productId: string, quantity = 1) => {
-      const product = products.find((item) => item.id === productId);
-
+    (product: Product, quantity = 1) => {
       if (!product || product.stock < 1 || quantity < 1) {
         showToast("Sorry, this product is unavailable.");
         return false;
@@ -84,12 +81,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       setLines((current) => {
         const existing = current.find(
-          (line) => line.productId === productId
+          (line) => line.product.id === product.id
         );
 
         if (existing) {
           return current.map((line) =>
-            line.productId === productId
+            line.product.id === product.id
               ? {
                   ...line,
                   quantity: Math.min(
@@ -104,7 +101,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return [
           ...current,
           {
-            productId,
+            product,
             quantity: Math.min(quantity, product.stock),
           },
         ];
@@ -118,34 +115,33 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const updateQuantity = useCallback(
     (productId: string, quantity: number) => {
-      const product = products.find((item) => item.id === productId);
-
-      if (!product) return;
+      const line = lines.find((item) => item.product.id === productId);
+      if (!line) return;
 
       if (quantity < 1) {
         setLines((current) =>
-          current.filter((line) => line.productId !== productId)
+          current.filter((line) => line.product.id !== productId)
         );
         return;
       }
 
       setLines((current) =>
         current.map((line) =>
-          line.productId === productId
+          line.product.id === productId
             ? {
                 ...line,
-                quantity: Math.min(quantity, product.stock),
+                quantity: Math.min(quantity, line.product.stock),
               }
             : line
         )
       );
     },
-    []
+    [lines]
   );
 
   const removeItem = useCallback((productId: string) => {
     setLines((current) =>
-      current.filter((line) => line.productId !== productId)
+      current.filter((line) => line.product.id !== productId)
     );
   }, []);
 
@@ -160,13 +156,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const subtotal = useMemo(
     () =>
-      lines.reduce((total, line) => {
-        const product = products.find(
-          (item) => item.id === line.productId
-        );
-
-        return total + (product?.price ?? 0) * line.quantity;
-      }, 0),
+      lines.reduce((total, line) => total + line.product.price * line.quantity, 0),
     [lines]
   );
 

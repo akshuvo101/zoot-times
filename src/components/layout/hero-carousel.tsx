@@ -1,10 +1,11 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { categories } from "@/lib/products";
+import type { Category } from "@/lib/products";
 
 const heroImages = [
   {
@@ -21,11 +22,13 @@ const heroImages = [
   },
 ];
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ categories }: { categories: Category[] }) {
   const [active, setActive] = useState(0);
 
   // Change image every 3 seconds
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % heroImages.length);
     }, 3000);
@@ -48,13 +51,17 @@ export default function HeroCarousel() {
               active === index
                 ? "z-[1] opacity-100"
                 : "z-0 opacity-0"
-            }`}
+            } motion-reduce:transition-none`}
           >
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage: `url("${image.src}")`,
-              }}
+            <Image
+              src={image.src}
+              alt=""
+              fill
+              priority={index === 0}
+              fetchPriority={index === 0 ? "high" : "low"}
+              loading={index === 0 ? undefined : "lazy"}
+              sizes="100vw"
+              className="object-cover object-center"
             />
           </div>
         ))}
@@ -128,12 +135,19 @@ export default function HeroCarousel() {
             onClick={() => setActive(index)}
             aria-label={`Show image ${index + 1}`}
             aria-pressed={active === index}
-            className={`h-1.5 rounded-sm transition-all duration-300 ${
+            className={`flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e1c37f] motion-reduce:transition-none ${
               active === index
-                ? "w-10 bg-[#d8b66a]"
-                : "w-3 bg-white/50 hover:bg-white"
+                ? "text-[#d8b66a]"
+                : "text-white/50 hover:text-white"
             }`}
-          />
+          >
+            <span
+              aria-hidden="true"
+              className={`block h-1.5 rounded-sm transition-all duration-300 motion-reduce:transition-none ${
+                active === index ? "w-10 bg-current" : "w-3 bg-current"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

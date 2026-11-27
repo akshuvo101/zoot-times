@@ -1,25 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, MessageCircle, Search } from "lucide-react";
-import { categories, products } from "@/lib/products";
+import { getCategories, getProducts } from "@/lib/products";
 import ProductCard from "@/components/products/product-card";
 import HeroCarousel from "@/components/layout/hero-carousel";
 
 const productShelves = [
   { tag: "Featured", eyebrow: "HANDPICKED FOR YOU", title: "Featured", accent: "Collection", description: "A considered edit across watches, fragrances and jewelry.", background: true },
-  { tag: "Best Seller", eyebrow: "FAVOURITES FROM THE COLLECTION", title: "Best", accent: "Sellers", description: "Explore pieces highlighted in our sample collection.", background: false },
-  { tag: "New", eyebrow: "JUST ADDED TO THE EDIT", title: "New", accent: "Arrivals", description: "Discover the latest additions to our demo catalog.", background: true }
+  { tag: "Best Seller", eyebrow: "FAVOURITES FROM THE COLLECTION", title: "Best", accent: "Sellers", description: "Explore customer favorites from across our collections.", background: false },
+  { tag: "New", eyebrow: "JUST ADDED TO THE EDIT", title: "New", accent: "Arrivals", description: "Discover the latest additions to the collection.", background: true }
 ] as const;
 
-const questions = [
-  { question: "Are the products, prices and stock live?", answer: "No. This is a sample catalog to demonstrate the storefront. Product specifications, availability and final prices need to be confirmed with Zoot Times." },
-  { question: "Can I place and pay for an order online?", answer: "The cart is a local demo feature. Checkout, live order processing and online payments are not connected yet." },
-  { question: "How can I ask about a product?", answer: "Use the Contact page to reach the Zoot Times team and confirm the latest product information." }
-];
-
-export default function HomePage() {
+export default async function HomePage() {
+  const [categories, products] = await Promise.all([getCategories(), getProducts()]);
+  const demoCatalog = categories.some((category) => category.isDemo) || products.some((product) => product.isDemo);
+  const questions = [
+    { question: "Are the products, prices and stock live?", answer: demoCatalog ? "This storefront is showing sample listings. Product specifications, availability and final prices need to be confirmed with Zoot Times." : "The catalogue reflects active products managed by Zoot Times. Confirm final availability and order details with the store before purchase." },
+    { question: "Can I place and pay for an order online?", answer: "Checkout and live order processing are not connected yet. Contact Zoot Times directly to place an order." },
+    { question: "How can I ask about a product?", answer: "Use the Contact page to reach the Zoot Times team and confirm the latest product information." }
+  ];
   return <main>
-    <HeroCarousel/>
+    <HeroCarousel categories={categories}/>
+    {demoCatalog && <div role="status" className="border-b border-[#d8b66a]/20 bg-[#211e18] px-4 py-3 text-center text-xs text-[#e7d4a5]">Preview mode: sample catalogue shown. Apply the Supabase migration and add verified products to publish the live catalogue.</div>}
 
     <section className="container-main py-16 md:py-20" aria-labelledby="category-heading">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
@@ -42,7 +44,7 @@ export default function HomePage() {
           <Link href="/shop" className="inline-flex items-center gap-2 text-[10px] tracking-wider text-[#d8b66a]">SHOP ALL <ArrowUpRight size={15}/></Link>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-          {products.filter((product) => product.tag === shelf.tag).map((product) => <ProductCard key={product.id} product={product}/>)}
+          {products.filter((product) => shelf.tag === "Featured" ? product.isFeatured : product.tag === shelf.tag).map((product) => <ProductCard key={product.id} product={product}/>)}
         </div>
       </div>
     </section>)}
@@ -56,7 +58,7 @@ export default function HomePage() {
 
     <section className="border-y border-white/10 bg-[#191714] py-14 md:py-16">
       <div className="container-main">
-        <div className="mx-auto max-w-2xl text-center"><p className="section-label">A THOUGHTFUL WAY TO DISCOVER</p><h2 className="mt-3 font-serif text-3xl md:text-4xl">Your style, <span className="italic gold-text">your pace.</span></h2><p className="mt-3 text-sm leading-7 text-[#969084]">Browse the sample collection, explore the details, and contact the team to confirm product information before making a decision.</p></div>
+        <div className="mx-auto max-w-2xl text-center"><p className="section-label">A THOUGHTFUL WAY TO DISCOVER</p><h2 className="mt-3 font-serif text-3xl md:text-4xl">Your style, <span className="italic gold-text">your pace.</span></h2><p className="mt-3 text-sm leading-7 text-[#969084]">{demoCatalog ? "Browse the sample collection, explore the details, and contact the team to confirm product information before making a decision." : "Browse the current collection, explore the details, and contact the team to confirm product information."}</p></div>
         <div className="mt-9 grid gap-4 sm:grid-cols-3">
           {[{ icon: Search, title: "Explore by interest", text: "Browse a focused range of watches, fragrances and jewelry." }, { icon: BookOpen, title: "See the details", text: "Product pages bring descriptions, sample prices and imagery together." }, { icon: MessageCircle, title: "Ask before you decide", text: "Contact Zoot Times to confirm the latest product information." }].map((benefit) => <article key={benefit.title} className="border border-white/10 p-6">
             <benefit.icon size={22} strokeWidth={1.5} className="text-[#d8b66a]"/><h3 className="mt-4 font-serif text-xl">{benefit.title}</h3><p className="mt-2 text-sm leading-6 text-[#969084]">{benefit.text}</p>

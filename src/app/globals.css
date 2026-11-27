@@ -85,3 +85,111 @@ input, select, textarea { color-scheme: dark; }
   }
 }
 
+.admin-theme {
+  --admin-bg: #0B0F14;
+  --admin-sidebar: #101720;
+  --admin-card: #151E29;
+  --admin-raised: #1B2633;
+  --admin-border: #273444;
+  --admin-text: #F1F5F9;
+  --admin-muted: #94A3B8;
+  --admin-accent: #D8B66A;
+  min-height: 100vh;
+  color-scheme: dark;
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+.admin-theme [class~="bg-white"],
+.admin-theme [class~="bg-[#1b1916]"] { background-color: var(--admin-card); }
+.admin-theme [class~="bg-[#f7f6f2]"] { background-color: var(--admin-bg); }
+.admin-theme [class~="bg-[#f4f2ec]"],
+.admin-theme [class~="bg-[#fbfaf7]"],
+.admin-theme [class~="bg-[#eeece6]"],
+.admin-theme [class~="bg-[#f0eee8]"],
+.admin-theme [class~="bg-[#f5f3ed]"] { background-color: var(--admin-raised); }
+.admin-theme [class~="bg-[#25231f]"] { background-color: var(--admin-raised); }
+.admin-theme [class~="bg-[#282720]"],
+.admin-theme [class~="bg-[#282720]"][class~="text-white"] {
+  background-color: var(--admin-accent);
+  color: var(--admin-sidebar);
+}
+.admin-theme [class*="hover:bg-[#3a382e]"]:hover { background-color: #EAD6A5; }
+.admin-theme [class*="hover:bg-[#f4f2ec]"]:hover,
+.admin-theme [class*="hover:bg-[#fbfaf7]"]:hover,
+.admin-theme [class*="hover:bg-[#f5f3ed]"]:hover { background-color: var(--admin-raised); }
+.admin-theme .group[open] [class*="group-open:bg-[#f4f2ec]"] { background-color: var(--admin-raised); }
+
+.admin-theme [class~="text-[#24231f]"],
+.admin-theme [class~="text-[#25241f]"],
+.admin-theme [class~="text-[#282720]"],
+.admin-theme [class~="text-[#34332e]"],
+.admin-theme [class~="text-[#383730]"],
+.admin-theme [class~="text-[#45433d]"],
+.admin-theme [class~="text-[#4c4a43]"],
+.admin-theme [class~="text-[#55534c]"],
+.admin-theme [class~="text-[#59574f]"] { color: var(--admin-text); }
+.admin-theme [class~="text-[#68665f]"],
+.admin-theme [class~="text-[#69675f]"],
+.admin-theme [class~="text-[#706e66]"],
+.admin-theme [class~="text-[#747169]"],
+.admin-theme [class~="text-[#77746d]"],
+.admin-theme [class~="text-[#89867d]"],
+.admin-theme [class~="text-[#898881]"],
+.admin-theme [class~="text-[#999890]"],
+.admin-theme [class~="text-[#aaa69b]"],
+.admin-theme [class~="text-[#a49d90]"],
+.admin-theme [class~="text-[#b9b1a4]"] { color: var(--admin-muted); }
+.admin-theme [class~="text-[#5c4515]"],
+.admin-theme [class~="text-[#755919]"],
+.admin-theme [class~="text-[#80621f]"],
+.admin-theme [class~="text-[#8b6a22]"],
+.admin-theme [class~="text-[#9a792b]"],
+.admin-theme [class~="text-[#9c7929]"] { color: var(--admin-accent); }
+
+.admin-theme [class~="border-[#d6d2c8]"],
+.admin-theme [class~="border-[#d8d5cc]"],
+.admin-theme [class~="border-[#e0ddd4]"],
+.admin-theme [class~="border-[#e6e3dc]"],
+.admin-theme [class~="border-[#e7e4dc]"],
+.admin-theme [class~="border-[#e9e6df]"],
+.admin-theme [class~="border-[#eeece6]"] { border-color: var(--admin-border); }
+
+.admin-theme [class~="bg-emerald-50"] { background-color: #12352C; }
+.admin-theme [class~="text-emerald-800"],
+.admin-theme [class~="text-emerald-700"] { color: #86EFAC; }
+.admin-theme [class~="border-emerald-200"] { border-color: #285243; }
+.admin-theme [class~="bg-red-50"] { background-color: #3F1D24; }
+.admin-theme [class~="text-red-800"],
+.admin-theme [class~="text-red-700"] { color: #FCA5A5; }
+.admin-theme [class~="border-red-200"] { border-color: #6F343E; }
+.admin-theme [class~="bg-amber-50"] { background-color: #3A2D17; }
+.admin-theme [class~="text-amber-800"] { color: #FCD34D; }
+.admin-theme [class~="bg-sky-50"] { background-color: #152E3B; }
+.admin-theme [class~="text-sky-800"] { color: #7DD3FC; }
+.admin-theme [class~="bg-indigo-50"] { background-color: #24233F; }
+.admin-theme [class~="text-indigo-800"] { color: #A5B4FC; }
+.admin-theme [class~="bg-violet-50"] { background-color: #302344; }
+.admin-theme [class~="text-violet-800"] { color: #C4B5FD; }
+
+.product-card .line-through {
+  color: #a49d90;
+}
+
+.admin-field,
+.admin-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-sidebar);
+  padding: 10px 12px;
+  color: var(--admin-text);
+  font-size: 14px;
+  outline: none;
+}
+.admin-field:focus,
+.admin-input:focus { border-color: var(--admin-accent); box-shadow: 0 0 0 3px rgba(216,182,106,.16); }
+.admin-field::placeholder,
+.admin-input::placeholder { color: var(--admin-muted); }

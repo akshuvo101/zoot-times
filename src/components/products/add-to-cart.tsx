@@ -5,13 +5,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShoppingBag, Minus, Plus, Zap } from "lucide-react";
 import { useCart } from "@/context/cart-context";
+import type { Product } from "@/lib/products";
 
 export default function AddToCart({
-  productId,
+  product,
   stock,
   disabled,
 }: {
-  productId: string;
+  product: Product;
   stock: number;
   disabled?: boolean;
 }) {
@@ -22,13 +23,13 @@ export default function AddToCart({
   function handleAddToCart() {
     if (disabled || stock < 1) return;
 
-    addItem(productId, quantity);
+    addItem(product, quantity);
   }
 
   function handleBuyNow() {
     if (disabled || stock < 1) return;
 
-    const success = addItem(productId, quantity);
+    const success = addItem(product, quantity);
 
     if (success) {
       router.push("/checkout");

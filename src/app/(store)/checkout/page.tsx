@@ -1,12 +1,34 @@
-import Link from "next/link";
+import CheckoutExperience from "@/components/checkout/checkout-experience";
+import { getProducts, type Product } from "@/lib/products";
 
-export default function CheckoutPage() {
-  return <main className="container-main min-h-[65vh] py-20">
-    <p className="section-label">SECURE CHECKOUT</p>
-    <h1 className="mt-4 font-serif text-5xl">Checkout</h1>
-    <div className="mt-10 max-w-2xl border border-[#d8b66a]/20 bg-[#1b1916] p-7">
-      <p className="text-sm leading-7 text-[#c5beb1]">Checkout is not connected to a live order backend yet. Customer details, stock reservation, COD order creation and online payment verification will be implemented after the Supabase schema and merchant gateway credentials are configured.</p>
-      <Link href="/cart" className="outline-button mt-6">RETURN TO CART</Link>
-    </div>
-  </main>;
+type PaymentState = "success" | "failed" | "cancelled" | "pending";
+
+export default async function CheckoutPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    payment?: string | string[];
+    product?: string | string[];
+  }>;
+}) {
+  const params = await searchParams;
+  const payment = typeof params.payment === "string" ? params.payment : "";
+  const paymentState = ["success", "failed", "cancelled", "pending"].includes(payment)
+    ? payment as PaymentState
+    : null;
+  const isDirectOrder = params.product !== undefined;
+  const requestedProductId = typeof params.product === "string" ? params.product : null;
+  let directOrderProduct: Product | null = null;
+  if (requestedProductId) {
+    const products = await getProducts();
+    directOrderProduct = products.find((product) => product.id === requestedProductId) ?? null;
+  }
+
+  return (
+    <CheckoutExperience
+      paymentState={paymentState}
+      directOrderProduct={directOrderProduct}
+      isDirectOrder={isDirectOrder}
+    />
+  );
 }

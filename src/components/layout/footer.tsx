@@ -22,6 +22,6 @@ export default function Footer() {
         <a href="https://wa.me/8801600774044" target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19}/></a>
       </div></div>
     </div>
-    <div className="container-main mt-12 border-t border-white/10 pt-6 text-center"><p className="text-[10px] tracking-wider text-[#777064]">© {new Date().getFullYear()} Zoot Times. All rights reserved.</p></div>
+    <div className="container-main mt-12 border-t border-white/10 pt-6 text-center"><p className="text-[10px] tracking-wider text-[#a49d90]">© {new Date().getFullYear()} Zoot Times. All rights reserved.</p></div>
   </footer>;
 }

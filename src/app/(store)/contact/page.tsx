@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return <main className="container-main min-h-[70vh] py-16 md:py-24">
     <div className="max-w-2xl"><p className="section-label">WE WOULD LOVE TO HEAR FROM YOU</p>
-      <h1 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">Let's talk about <span className="italic gold-text">your style.</span></h1>
+      <h1 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">Let&apos;s talk about <span className="italic gold-text">your style.</span></h1>
       <p className="mt-6 text-sm leading-8 text-[#a49d90]">Questions about a product, an order or a gift? Reach out to the Zoot Times team using any of the contact options below.</p>
     </div>
     <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
