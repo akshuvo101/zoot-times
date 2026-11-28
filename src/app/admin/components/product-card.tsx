@@ -10,7 +10,7 @@ import { ConfirmActionButton } from "./admin-controls";
 
 export default function ProductCard({ product, editHref, onDeleted }: { product: AdminProduct; editHref: string; onDeleted: () => void }) {
   return (
-    <article className="flex min-w-0 gap-3 rounded-xl border border-[#273444] p-3 sm:gap-4">
+    <article className="admin-record-card flex min-w-0 gap-3 rounded-xl border border-[#273444] p-3 sm:gap-4">
       <Thumbnail src={product.image} alt={product.name} large />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex min-w-0 items-start justify-between gap-2">

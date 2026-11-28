@@ -10,7 +10,12 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" }
+      { protocol: "https", hostname: "images.unsplash.com" },
+      {
+        protocol: "https",
+        hostname: "saebiqzfedndvaufrxne.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
     ]
   },
   async headers() {

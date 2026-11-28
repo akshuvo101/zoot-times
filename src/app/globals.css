@@ -65,6 +65,10 @@ input, select, textarea { color-scheme: dark; }
 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
+.storefront-nav-link[aria-current="page"] {
+  color: var(--gold);
+}
+
 @keyframes heroBackgroundZoom {
   from {
     transform: scale(1);
@@ -94,10 +98,19 @@ input, select, textarea { color-scheme: dark; }
   --admin-text: #F1F5F9;
   --admin-muted: #94A3B8;
   --admin-accent: #D8B66A;
-  min-height: 100vh;
+  min-height: 100dvh;
   color-scheme: dark;
   background-color: var(--admin-bg);
   color: var(--admin-text);
+}
+
+@media (min-width: 1024px) {
+  .admin-theme.admin-shell {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    min-height: 0;
+  }
 }
 
 .admin-theme [class~="bg-white"],
@@ -193,3 +206,42 @@ input, select, textarea { color-scheme: dark; }
 .admin-input:focus { border-color: var(--admin-accent); box-shadow: 0 0 0 3px rgba(216,182,106,.16); }
 .admin-field::placeholder,
 .admin-input::placeholder { color: var(--admin-muted); }
+
+.admin-theme .admin-panel {
+  border-color: var(--admin-border);
+  background-color: var(--admin-card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.admin-theme .admin-record-card {
+  border-color: var(--admin-border);
+  background-color: rgba(27, 38, 51, .42);
+}
+
+.admin-theme .admin-stat-card {
+  border-color: var(--admin-border);
+  background-color: var(--admin-card);
+  color: var(--admin-text);
+  text-decoration: none;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+
+.admin-theme .admin-stat-card:hover {
+  border-color: #46576b;
+  background-color: #18232f;
+}
+
+.admin-theme .admin-stat-card:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 3px;
+}
+
+.admin-theme .admin-order-status .admin-input {
+  width: auto;
+  max-width: 100%;
+}
+
+.admin-theme .admin-sidebar-nav {
+  scrollbar-color: #46576b transparent;
+  scrollbar-width: thin;
+}

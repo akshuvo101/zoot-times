@@ -19,8 +19,22 @@ describe("security response headers", () => {
     expect(csp).toContain("'strict-dynamic'");
     expect(csp).not.toContain("'unsafe-eval'");
     expect(csp).toContain("connect-src 'self' https://project.supabase.co");
+    expect(csp.split("; ").find((directive) => directive.startsWith("style-src "))).toBe(
+      `style-src 'self' 'nonce-${nonce}'`
+    );
     expect(csp).toContain("style-src-attr 'unsafe-inline'");
     expect(csp).toContain("frame-ancestors 'none'");
+  });
+
+  it("allows inline styles needed by Next.js development tools outside production", () => {
+    vi.stubEnv("NODE_ENV", "development");
+
+    const response = proxy(new NextRequest("https://store.example/admin"));
+    const csp = response.headers.get("content-security-policy") ?? "";
+
+    expect(csp.split("; ").find((directive) => directive.startsWith("style-src "))).toBe(
+      "style-src 'self' 'unsafe-inline'"
+    );
   });
 
   it("generates a different nonce for each request", () => {

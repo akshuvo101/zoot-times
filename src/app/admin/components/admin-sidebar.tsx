@@ -69,10 +69,10 @@ export default function AdminSidebar({ activeView, email }: { activeView: string
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-[#101720] px-4 py-6 text-white lg:flex">
+      <aside className="relative z-30 hidden h-full w-52 shrink-0 flex-col bg-[#101720] px-3 py-6 text-white lg:flex">
         <Brand />
         <p className="mb-3 mt-10 px-3 text-[10px] font-semibold uppercase tracking-[1.8px] text-[#898881]">Manage store</p>
-        <nav className="space-y-1">{links()}</nav>
+        <nav aria-label="Admin navigation" className="admin-sidebar-nav min-h-0 flex-1 space-y-1 overflow-y-auto">{links()}</nav>
         <div className="mt-auto">
           {email && <p className="mb-4 truncate px-3 text-xs text-[#999890]">{email}</p>}
           {footer()}
@@ -119,7 +119,7 @@ export default function AdminSidebar({ activeView, email }: { activeView: string
             </div>
             {email && <p className="mt-6 truncate px-3 text-xs text-[#999890]">{email}</p>}
             <p className="mb-3 mt-8 px-3 text-[10px] font-semibold uppercase tracking-[1.8px] text-[#898881]">Manage store</p>
-            <nav className="space-y-1">{links(true)}</nav>
+            <nav aria-label="Admin navigation" className="admin-sidebar-nav min-h-0 flex-1 space-y-1 overflow-y-auto">{links(true)}</nav>
             <div className="mt-auto">{footer(true)}</div>
           </aside>
         </div>
@@ -134,7 +134,7 @@ function Brand() {
       <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d8b66a] font-serif text-sm font-bold text-[#101720]">ZT</span>
       <span>
         <span className="block font-serif text-base font-semibold tracking-[1.5px]">ZOOT TIMES</span>
-        <span className="mt-0.5 block text-[9px] uppercase tracking-[1.5px] text-[#94A3B8]">Store dashboard</span>
+        <span className="mt-0.5 block text-[9px] uppercase tracking-[1.5px] text-[#94A3B8]">Store</span>
       </span>
     </Link>
   );

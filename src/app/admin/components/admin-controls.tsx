@@ -11,7 +11,7 @@ type Action = (data: FormData) => Promise<void | { warning?: string }>;
 export function CategoryEditor({ categories }: { categories: Category[] }) {
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#e7e4dc] bg-white p-5 shadow-sm">
+      <div className="admin-panel rounded-xl border border-[#e7e4dc] bg-white p-5 shadow-sm">
         <h2 className="font-semibold text-[#24231f]">Add a category</h2>
         <p className="mt-1 text-sm text-[#747169]">Create a collection for your products.</p>
         <CategoryForm />
@@ -29,7 +29,7 @@ export function CategoryEditor({ categories }: { categories: Category[] }) {
 
 function CategoryCard({ category }: { category: Category }) {
   return (
-    <details className="group rounded-xl border border-[#e7e4dc] bg-white p-4 shadow-sm">
+    <details className="admin-panel group rounded-xl border border-[#e7e4dc] bg-white p-4 shadow-sm">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3">
         <span className="min-w-0">
           <span className="block truncate font-medium text-[#282720]">{category.name}</span>
@@ -123,10 +123,10 @@ export function OrderStatusControl({ id, status }: { id: string; status: string 
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-wrap items-center gap-2">
+    <form onSubmit={submit} className="admin-order-status flex flex-wrap items-center gap-2">
       <input type="hidden" name="id" value={id} />
       <label className="sr-only" htmlFor={`order-status-${id}`}>Order status</label>
-      <select id={`order-status-${id}`} name="status" value={selectedStatus} onChange={(event) => setSelectedStatus(event.target.value)} className="admin-input min-h-11 w-auto min-w-36 py-2">
+      <select id={`order-status-${id}`} name="status" value={selectedStatus} onChange={(event) => setSelectedStatus(event.target.value)} className="admin-input min-h-11 w-auto min-w-32 py-2">
         <option value="pending">Pending</option>
         <option value="confirmed">Confirmed</option>
         <option value="processing">Processing</option>
@@ -135,7 +135,7 @@ export function OrderStatusControl({ id, status }: { id: string; status: string 
         <option value="cancelled">Cancelled</option>
         <option value="refunded">Refunded</option>
       </select>
-      <button disabled={pending} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#d6d2c8] bg-white px-3 text-sm font-medium text-[#34332e] hover:bg-[#f4f2ec] disabled:opacity-50">
+      <button disabled={pending} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#d6d2c8] bg-white px-2.5 text-sm font-medium text-[#34332e] hover:bg-[#f4f2ec] disabled:opacity-50">
         {pending ? <LoaderCircle size={15} className="animate-spin" /> : <Check size={15} />}
         {pending ? "Saving…" : "Update"}
       </button>
